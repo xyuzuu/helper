@@ -29,7 +29,7 @@ export const short = async (url: string): Promise<any> => {
       const json = await (await axios.post('https://secure-signed.pages.dev/api/short', form, {
          timeout: TIMEOUT
       })).data
-      return json
+      return { ...json, creator: CREATOR }
    } catch (e: any) {
       return fallbackShort(url)
    }
@@ -42,7 +42,7 @@ export const fallbackShort = async (url: string): Promise<any> => {
       const json = await (await axios.post('https://cryvo.pages.dev/api/short', form, {
          timeout: TIMEOUT
       })).data
-      return json
+      return { ...json, creator: CREATOR }
    } catch (e: any) {
       return {
          creator: CREATOR,
@@ -108,7 +108,7 @@ export const upload = async (i: Buffer | string, filename?: string, extension?: 
       })).data
 
       if (!json.status) throw new Error('Failed to Upload!')
-      return json
+      return { ...json, creator: CREATOR }
    } catch (e: any) {
       console.error(`Upload primary failed (${e.message})`)
       return fallbackUpload(i, filename, extension)
@@ -135,7 +135,7 @@ const fallbackUpload = async (i: Buffer | string, filename?: string, extension?:
       })).data
 
       if (!json.status) throw new Error('Failed to Upload!')
-      return json
+      return { ...json, creator: CREATOR }
    } catch (e) {
       return tmpfiles(i, filename, extension)
    }
@@ -550,7 +550,7 @@ export const crypty = async (i: Buffer | string, filename?: string, extension?: 
       })).data
 
       if (!json.status) throw new Error('Failed to Upload!')
-      return json
+      return { ...json, creator: CREATOR }
    } catch (e: any) {
       console.error(e)
       return {
@@ -826,7 +826,7 @@ export const zlyvo = async (i: Buffer | string, filename?: string, extension?: s
       })).data
 
       if (!json.status) throw new Error('Failed to Upload!')
-      return json
+      return { ...json, creator: CREATOR }
    } catch (e: any) {
       console.error(e)
       return {
